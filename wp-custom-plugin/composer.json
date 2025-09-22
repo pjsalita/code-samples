@@ -1,0 +1,24 @@
+{
+  "name": "pjsalita/ai-directory-content",
+  "description": "Plugin for AI-based Directory content",
+  "type": "wordpress-plugin",
+  "authors": [
+    {
+      "name": "Nytrobit Labs",
+      "email": "pjsalita@nytrobit.io"
+    }
+  ],
+  "require": {
+    "php": ">=8.2",
+    "orhanerday/open-ai": "^5.2",
+    "phpoffice/phpspreadsheet": "^3.6"
+  },
+  "autoload": {
+    "psr-4": {
+      "AiContent\\PhoneDirectory\\": "src"
+    },
+    "files": [
+      "src/PhoneDirectory.php"
+    ]
+  }
+}
