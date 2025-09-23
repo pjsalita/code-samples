@@ -11,18 +11,18 @@ if (! defined('ABSPATH')) exit;
 
 require_once(plugin_dir_path(__FILE__) . 'vendor/autoload.php');
 
-global $ll_directory_db_version;
-$ll_directory_db_version = '1.0.6';
+global $aicontent_directory_db_version;
+$aicontent_directory_db_version = '1.0.6';
 
-function ll_directory_install()
+function aicontent_directory_install()
 {
     global $wpdb;
-    global $ll_directory_db_version;
+    global $aicontent_directory_db_version;
 
-    $installed_ver = get_option("ll_directory_db_version");
+    $installed_ver = get_option("aicontent_directory_db_version");
 
-    if ($installed_ver != $ll_directory_db_version) {
-        $table_name = $wpdb->prefix . 'll_directory';
+    if ($installed_ver != $aicontent_directory_db_version) {
+        $table_name = $wpdb->prefix . 'aicontent_directory';
         $charset_collate = $wpdb->get_charset_collate();
 
         $sql = "CREATE TABLE $table_name (
@@ -37,17 +37,17 @@ function ll_directory_install()
         require_once ABSPATH . 'wp-admin/includes/upgrade.php';
 
         dbDelta($sql);
-        add_option("ll_directory_db_version", $ll_directory_db_version);
+        add_option("aicontent_directory_db_version", $aicontent_directory_db_version);
     }
 }
 
-register_activation_hook(__FILE__, 'll_directory_install');
+register_activation_hook(__FILE__, 'aicontent_directory_install');
 
 add_action('plugins_loaded', function () {
-    global $ll_directory_db_version;
+    global $aicontent_directory_db_version;
 
-    if (get_site_option('ll_directory_db_version') != $ll_directory_db_version) {
-        ll_directory_install();
+    if (get_site_option('aicontent_directory_db_version') != $aicontent_directory_db_version) {
+        aicontent_directory_install();
     }
 });
 
